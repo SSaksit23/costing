@@ -1,0 +1,391 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gradient-start: #0c4a6e;
+  --gradient-end: #1e3a5f;
+}
+
+body {
+  @apply bg-slate-900 text-slate-100 antialiased;
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.glass-dark {
+  @apply bg-slate-900/80 backdrop-blur-xl border border-slate-700/50;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-transparent;
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9, #0284c7);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+  @apply bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2.5 text-slate-100
+         placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500
+         transition-all duration-200;
+}
+
+input[type="number"] {
+  @apply font-mono;
+}
+
+/* Button base */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-medium
+         transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900;
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-sky-500 to-blue-600 text-white
+         hover:from-sky-400 hover:to-blue-500 focus:ring-sky-500
+         shadow-lg shadow-sky-500/25;
+}
+
+.btn-secondary {
+  @apply btn bg-slate-700 text-slate-100 hover:bg-slate-600 focus:ring-slate-500;
+}
+
+.btn-ghost {
+  @apply btn bg-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800 focus:ring-slate-500;
+}
+
+.btn-danger {
+  @apply btn bg-gradient-to-r from-rose-500 to-red-600 text-white
+         hover:from-rose-400 hover:to-red-500 focus:ring-rose-500
+         shadow-lg shadow-rose-500/25;
+}
+
+/* Card styles */
+.card {
+  @apply bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6
+         shadow-xl shadow-black/20 backdrop-blur-sm;
+}
+
+.card-hover {
+  @apply card transition-all duration-300 hover:border-slate-600 hover:shadow-2xl hover:shadow-sky-500/5
+         hover:-translate-y-1;
+}
+
+/* Table styles */
+.table-container {
+  @apply overflow-x-auto rounded-xl border border-slate-700/50;
+}
+
+table {
+  @apply w-full text-sm;
+}
+
+thead {
+  @apply bg-slate-800/80;
+}
+
+th {
+  @apply px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider;
+}
+
+tbody tr {
+  @apply border-t border-slate-700/50 transition-colors hover:bg-slate-800/50;
+}
+
+td {
+  @apply px-4 py-3;
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+}
+
+.badge-warning {
+  @apply badge bg-amber-500/20 text-amber-400 border border-amber-500/30;
+}
+
+.badge-danger {
+  @apply badge bg-rose-500/20 text-rose-400 border border-rose-500/30;
+}
+
+.badge-info {
+  @apply badge bg-sky-500/20 text-sky-400 border border-sky-500/30;
+}
+
+/* Stat card */
+.stat-card {
+  @apply relative overflow-hidden rounded-2xl p-6;
+}
+
+.stat-card::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br opacity-10;
+}
+
+/* Animation delays for stagger effect */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Profit/Loss indicators */
+.profit-positive {
+  @apply text-emerald-400;
+}
+
+.profit-negative {
+  @apply text-rose-400;
+}
+
+.profit-neutral {
+  @apply text-slate-400;
+}
+
+/* ============================================
+   Jspreadsheet CE Dark Theme Overrides
+   ============================================ */
+
+/* Main spreadsheet container */
+.jss,
+.jss_container,
+.jexcel,
+.jexcel_container {
+  background-color: #1e293b !important;
+  font-family: 'Outfit', system-ui, sans-serif !important;
+}
+
+/* Header cells */
+.jss thead td,
+.jss th,
+.jexcel thead td,
+.jexcel th,
+.jss_header,
+.jexcel_header {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  font-weight: 600 !important;
+  border-color: #475569 !important;
+  font-size: 13px !important;
+}
+
+/* Body cells */
+.jss tbody td,
+.jss td,
+.jexcel tbody td,
+.jexcel td {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+  font-size: 13px !important;
+}
+
+/* Row number cells (first column) */
+.jss tbody tr td:first-child,
+.jexcel tbody tr td:first-child,
+.jss_row,
+.jexcel_row {
+  background-color: #334155 !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+}
+
+/* Hover state */
+.jss tbody td:hover,
+.jexcel tbody td:hover {
+  background-color: #334155 !important;
+}
+
+/* Selected/highlight cells */
+.jss tbody td.highlight,
+.jss tbody td.selected,
+.jss td.highlight,
+.jexcel tbody td.highlight,
+.jexcel tbody td.selected,
+.jexcel td.highlight {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+/* Readonly cells */
+.jss tbody td.readonly,
+.jexcel tbody td.readonly {
+  background-color: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+/* Input fields when editing */
+.jss input,
+.jss textarea,
+.jss_editor,
+.jexcel input,
+.jexcel textarea,
+.jexcel_editor {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 2px solid #3b82f6 !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+}
+
+/* Corner/Select all button */
+.jss_corner,
+.jss_selectall,
+.jexcel_corner,
+.jexcel_selectall {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+}
+
+/* Dropdown menus */
+.jdropdown-container,
+.jdropdown-content {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+
+.jdropdown-item {
+  color: #f1f5f9 !important;
+}
+
+.jdropdown-item:hover,
+.jdropdown-selected {
+  background-color: #334155 !important;
+}
+
+/* Context menu */
+.jcontextmenu,
+.jexcel_contextmenu {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.jcontextmenu > div,
+.jexcel_contextmenu > div {
+  color: #f1f5f9 !important;
+}
+
+.jcontextmenu > div:hover,
+.jexcel_contextmenu > div:hover {
+  background-color: #334155 !important;
+}
+
+/* Pagination */
+.jss_pagination,
+.jexcel_pagination {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+.jss_pagination select,
+.jexcel_pagination select {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+/* Toolbar */
+.jss_toolbar,
+.jexcel_toolbar {
+  background-color: #334155 !important;
+  border-color: #475569 !important;
+}
+
+/* Scrollbar for spreadsheet */
+.jss_content::-webkit-scrollbar,
+.jexcel_content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.jss_content::-webkit-scrollbar-track,
+.jexcel_content::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.jss_content::-webkit-scrollbar-thumb,
+.jexcel_content::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+.jss_content::-webkit-scrollbar-thumb:hover,
+.jexcel_content::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Ensure text is visible in all cell states */
+.jss tr td,
+.jexcel tr td,
+.jss_row,
+.jexcel_row,
+.jss_cell,
+.jexcel_cell {
+  color: #f1f5f9 !important;
+}
+
+/* Fix for numeric cells */
+.jss tbody td[data-type="numeric"],
+.jexcel tbody td[data-type="numeric"] {
+  text-align: right;
+  font-family: 'Monaco', 'Consolas', monospace;
+}
+
+/* Active cell border */
+.jss_focus,
+.jexcel_focus,
+.jss tbody td:focus,
+.jexcel tbody td:focus {
+  outline: 2px solid #3b82f6 !important;
+  outline-offset: -2px;
+}
